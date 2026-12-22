@@ -476,7 +476,7 @@ class PortfolioAIHandler(BaseHTTPRequestHandler):
 
 
 def main() -> None:
-    server = ThreadingHTTPServer(("127.0.0.1", PORT), PortfolioAIHandler)
+    server = ThreadingHTTPServer(("0.0.0.0", PORT), PortfolioAIHandler)
     mode = "LIVE OpenAI API" if has_live_openai_key() else "Local Verified KB Fallback (add OPENAI_API_KEY in .env.local for live OpenAI)"
     print(f"Nishant AI server running at http://localhost:{PORT}/")
     print(f"Mode: {mode}")
