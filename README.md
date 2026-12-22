@@ -26,28 +26,20 @@ A responsive personal developer & AI engineering portfolio for **Nishant Katoch*
 ## Project Structure
 
 ```text
-nishant-katoch-portfolio-export/
-├── index.html                  # Complete frontend portfolio + Nishant AI UI
-├── ai_server.py                # Python 3 stdlib backend & OpenAI proxy
-├── server.ps1                  # Optional PowerShell static server
-├── package.json                # Project metadata & run scripts
-├── requirements.txt            # Python dependency note (stdlib only)
+nishant-katoch-portfolio/
+├── backend/
+│   ├── ai_server.py            # Python 3 stdlib backend & OpenAI proxy
+│   ├── nishant-profile.json    # Structured verified AI knowledge base
+│   └── requirements.txt        # Python dependency note (stdlib only)
+├── frontend/
+│   ├── assets/                 # Images, icons, and media assets
+│   └── index.html              # Complete frontend portfolio + Nishant AI UI
+├── scripts/
+│   └── server.ps1              # Optional PowerShell static server
 ├── .env.example                # Environment variable template
 ├── .gitignore                  # Protects secrets (.env.local) on GitHub
-├── README.md                   # Documentation
-├── emblem.mp4                  # Contact section looping video emblem
-├── portrait.png                # Hero portrait
-├── portrait.jpg                # Portrait copy
-├── portrait_clean.jpg          # Clean portrait copy
-├── knowledge/
-│   └── nishant-profile.json    # Structured verified AI knowledge base
-└── assets/
-    ├── curtain.jpg             # Stage curtain texture
-    ├── curtain-green.jpg       # Emerald curtain reference
-    ├── moon.png                # 3D glass moon icon
-    ├── lego.png                # 3D glass brick icon
-    ├── smiley.png              # 3D glass smiley icon
-    └── cursor.png              # 3D glass cursor icon
+├── package.json                # Project metadata & run scripts
+└── README.md                   # Documentation
 ```
 
 ---
