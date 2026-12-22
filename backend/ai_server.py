@@ -267,7 +267,7 @@ class PortfolioAIHandler(BaseHTTPRequestHandler):
         except Exception:
             return None
         return data if isinstance(data, dict) else None
-
+        
     def do_GET(self) -> None:
         path = self.path.split("?", 1)[0]
 
