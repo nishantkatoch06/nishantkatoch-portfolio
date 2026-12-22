@@ -26,7 +26,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 
-ROOT_DIR = Path(__file__).resolve().parent
+ROOT_DIR = Path(__file__).resolve().parent.parent
 KNOWLEDGE_PATH = ROOT_DIR / "knowledge" / "nishant-profile.json"
 ENV_LOCAL_PATH = ROOT_DIR / ".env.local"
 
@@ -286,7 +286,7 @@ class PortfolioAIHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/" or path == "":
-            path = "/index.html"
+            "/frontend/index.html"
 
         rel = path.lstrip("/")
         if rel in BLOCKED_NAMES or rel.startswith(".") or ".." in Path(rel).parts:
