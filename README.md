@@ -1,5 +1,7 @@
 # Nishant Katoch — Personal Portfolio & Nishant AI Assistant
 
+Personal portfolio showcasing my background, skills, experience, projects, achievements, and journey in AI and software development.
+
 A responsive personal developer & AI engineering portfolio for **Nishant Katoch**, featuring a theatrical emerald-velvet curtain opening with butterfly burst, a custom orbiting diamond cursor, glassy 3D About Me showcase, horizontal Academic Journey timeline, 3D Project Showcase carousel (**HireMate** & **Campus Care AI**), animated **WORKS** orbital wheel with 9 verified certifications, **Leadership & Sports**, video emblem contact section, and the integrated **Nishant AI (Text + Voice)** assistant.
 
 ---
