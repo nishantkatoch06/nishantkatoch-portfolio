@@ -267,6 +267,8 @@ class PortfolioAIHandler(BaseHTTPRequestHandler):
         except Exception:
             return None
         return data if isinstance(data, dict) else None
+
+        
  def do_GET(self) -> None:
         path = self.path.split("?", 1)[0]
 
@@ -475,7 +477,7 @@ class PortfolioAIHandler(BaseHTTPRequestHandler):
 
 
 def main() -> None:
-    server = ThreadingHTTPServer(("0.0.0.0", PORT), PortfolioAIHandler)
+    server = ThreadingHTTPServer(("127.0.0.1", PORT), PortfolioAIHandler)
     mode = "LIVE OpenAI API" if has_live_openai_key() else "Local Verified KB Fallback (add OPENAI_API_KEY in .env.local for live OpenAI)"
     print(f"Nishant AI server running at http://localhost:{PORT}/")
     print(f"Mode: {mode}")
