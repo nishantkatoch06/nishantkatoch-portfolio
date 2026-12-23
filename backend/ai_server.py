@@ -26,8 +26,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
-KNOWLEDGE_PATH = ROOT_DIR / "knowledge" / "nishant-profile.json"
+BACKEND_DIR = Path(__file__).resolve().parent
+ROOT_DIR = BACKEND_DIR.parent
+FRONTEND_DIR = ROOT_DIR / "frontend"
+KNOWLEDGE_PATH = BACKEND_DIR / "nishant-profile.json"
 ENV_LOCAL_PATH = ROOT_DIR / ".env.local"
 
 # Rate limiting: max requests per IP in window (seconds)
@@ -269,7 +271,7 @@ class PortfolioAIHandler(BaseHTTPRequestHandler):
         return data if isinstance(data, dict) else None
 
         
- def do_GET(self) -> None:
+    def do_GET(self) -> None:
         path = self.path.split("?", 1)[0]
 
         if path == "/api/health":
@@ -287,15 +289,15 @@ class PortfolioAIHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/" or path == "":
-            "/frontend/index.html"
+            path = "/index.html"
 
         rel = path.lstrip("/")
         if rel in BLOCKED_NAMES or rel.startswith(".") or ".." in Path(rel).parts:
             self._send_json(HTTPStatus.FORBIDDEN, {"error": "Access denied"})
             return
 
-        target = (ROOT_DIR / rel).resolve()
-        if not str(target).startswith(str(ROOT_DIR)) or not target.is_file():
+        target = self._resolve_frontend_file(rel)
+        if target is None:
             self.send_error(HTTPStatus.NOT_FOUND, "File not found")
             return
 
@@ -318,6 +320,20 @@ class PortfolioAIHandler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
         self.end_headers()
         self.wfile.write(data)
+
+    def _resolve_frontend_file(self, rel: str) -> Path | None:
+        """Resolve a safe static file path under FRONTEND_DIR, including nested assets."""
+        frontend_root = FRONTEND_DIR.resolve()
+        candidates = [
+            frontend_root / rel,
+            frontend_root / "assets" / "images" / rel,
+            frontend_root / "assets" / "videos" / rel,
+        ]
+        for candidate in candidates:
+            resolved = candidate.resolve()
+            if os.path.commonpath([str(frontend_root), str(resolved)]) == str(frontend_root) and resolved.is_file():
+                return resolved
+        return None
 
     def do_POST(self) -> None:
         path = self.path.split("?", 1)[0]

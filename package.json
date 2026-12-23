@@ -4,9 +4,9 @@
   "private": true,
   "description": "Personal Developer & AI Engineering Portfolio for Nishant Katoch with integrated Nishant AI (Text + Voice Assistant).",
   "scripts": {
-    "start": "python ai_server.py",
-    "dev": "python ai_server.py",
-    "start:ps": "powershell -ExecutionPolicy Bypass -File ./server.ps1"
+    "start": "python backend/ai_server.py",
+    "dev": "python backend/ai_server.py",
+    "start:ps": "powershell -ExecutionPolicy Bypass -File ./scripts/server.ps1"
   },
   "keywords": [
     "portfolio",

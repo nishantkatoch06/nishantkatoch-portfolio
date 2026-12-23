@@ -49,7 +49,7 @@ nishant-katoch-portfolio/
 No `npm install` or `pip install` needed — **Python 3** is all that's required.
 
 ```bash
-python ai_server.py
+python backend/ai_server.py
 ```
 
 Or with npm scripts:
@@ -74,7 +74,7 @@ OPENAI_REALTIME_MODEL=gpt-4o-realtime-preview
 PORT=8080
 ```
 
-3. Restart `python ai_server.py`. Without a key, **Nishant AI** automatically runs in grounded **Verified KB** mode using `knowledge/nishant-profile.json`.
+3. Restart `python backend/ai_server.py`. Without a key, **Nishant AI** automatically runs in grounded **Verified KB** mode using `backend/nishant-profile.json`.
 
 ---
 
