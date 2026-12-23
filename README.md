@@ -48,7 +48,11 @@ nishant-katoch-portfolio/
 
 No `npm install` or `pip install` needed — **Python 3** is all that's required.
 
+> **Note:** `http://localhost:8080/` only works **after** you clone this repository and start the server on your own machine. GitHub does not run Python servers from a repository page.
+
 ```bash
+git clone https://github.com/nishantkatoch06/nishantkatoch-portfolio.git
+cd nishantkatoch-portfolio
 python backend/ai_server.py
 ```
 
@@ -58,7 +62,7 @@ Or with npm scripts:
 npm start
 ```
 
-Then open **http://localhost:8080/**.
+Then open `http://localhost:8080/` in your browser.
 
 ---
 

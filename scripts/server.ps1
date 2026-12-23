@@ -1,5 +1,5 @@
 $port = 8080
-$folder = "C:\Users\nisha\.gemini\antigravity\scratch\portfolio"
+$folder = Join-Path (Split-Path -Parent $PSScriptRoot) "frontend"
 $listener = New-Object System.Net.HttpListener
 $listener.Prefixes.Add("http://localhost:$port/")
 $listener.Start()
