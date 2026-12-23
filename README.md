@@ -82,6 +82,19 @@ PORT=8080
 
 ---
 
+## Deploy on Render
+
+This repository includes a [`render.yaml`](render.yaml) Blueprint:
+
+1. Push to GitHub and create a **New Web Service** (or **Blueprint**) on [Render](https://render.com) connected to this repository.
+2. Render will use:
+   - **Build Command:** `pip install -r backend/requirements.txt`
+   - **Start Command:** `python backend/ai_server.py`
+   - **Health Check Path:** `/api/health`
+3. (Optional) Add `OPENAI_API_KEY` in Render's **Environment** settings for live OpenAI chat & voice.
+
+---
+
 ## Public Links
 
 - **Email:** [nishantkatoch006@gmail.com](mailto:nishantkatoch006@gmail.com)

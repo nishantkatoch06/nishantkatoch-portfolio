@@ -60,6 +60,7 @@ def load_env_local() -> None:
 
 load_env_local()
 
+HOST = os.environ.get("HOST", "0.0.0.0" if os.environ.get("RENDER") else "127.0.0.1").strip()
 PORT = int(os.environ.get("PORT", "8080"))
 OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "").strip()
 OPENAI_CHAT_MODEL = os.environ.get("OPENAI_CHAT_MODEL", "gpt-4o-mini").strip()
@@ -338,9 +339,19 @@ class PortfolioAIHandler(BaseHTTPRequestHandler):
                 return resolved
         return None
 
+    def do_HEAD(self) -> None:
+        path = self.path.split("?", 1)[0]
+        if path in ("/", "/api/health"):
+            self.send_response(HTTPStatus.OK)
+            self.end_headers()
+            return
+        self.send_response(HTTPStatus.NOT_FOUND)
+        self.end_headers()
+
     def do_POST(self) -> None:
         path = self.path.split("?", 1)[0]
-        client_ip = self.client_address[0]
+        forwarded_for = self.headers.get("X-Forwarded-For", "").split(",")[0].strip()
+        client_ip = forwarded_for or self.client_address[0]
 
         if not check_rate_limit(client_ip):
             self._send_json(HTTPStatus.TOO_MANY_REQUESTS, {"error": "Too many requests. Please wait a moment."})
@@ -496,12 +507,17 @@ class PortfolioAIHandler(BaseHTTPRequestHandler):
 
 
 def main() -> None:
-    server = ThreadingHTTPServer(("127.0.0.1", PORT), PortfolioAIHandler)
+    server = ThreadingHTTPServer((HOST, PORT), PortfolioAIHandler)
     url = f"http://localhost:{PORT}/"
     mode = "LIVE OpenAI API" if has_live_openai_key() else "Local Verified KB Fallback (add OPENAI_API_KEY in .env.local for live OpenAI)"
-    print(f"Nishant AI server running at {url}")
+    print(f"Nishant AI server running at http://{HOST}:{PORT}/ (local: {url})")
     print(f"Mode: {mode}")
-    if "--no-browser" not in sys.argv and os.environ.get("NO_BROWSER", "").strip() != "1":
+    should_open_browser = (
+        not os.environ.get("RENDER")
+        and "--no-browser" not in sys.argv
+        and os.environ.get("NO_BROWSER", "").strip() != "1"
+    )
+    if should_open_browser:
         threading.Timer(0.4, webbrowser.open, args=(url,)).start()
     try:
         server.serve_forever()

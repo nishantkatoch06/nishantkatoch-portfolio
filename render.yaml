@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: nishantkatoch-portfolio
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: python backend/ai_server.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: NO_BROWSER
+        value: "1"
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_CHAT_MODEL
+        value: gpt-4o-mini
+      - key: OPENAI_REALTIME_MODEL
+        value: gpt-4o-realtime-preview
