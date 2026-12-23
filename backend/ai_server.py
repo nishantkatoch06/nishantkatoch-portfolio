@@ -17,9 +17,12 @@ import json
 import mimetypes
 import os
 import re
+import sys
+import threading
 import time
 import urllib.error
 import urllib.request
+import webbrowser
 from collections import defaultdict, deque
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -494,9 +497,12 @@ class PortfolioAIHandler(BaseHTTPRequestHandler):
 
 def main() -> None:
     server = ThreadingHTTPServer(("127.0.0.1", PORT), PortfolioAIHandler)
+    url = f"http://localhost:{PORT}/"
     mode = "LIVE OpenAI API" if has_live_openai_key() else "Local Verified KB Fallback (add OPENAI_API_KEY in .env.local for live OpenAI)"
-    print(f"Nishant AI server running at http://localhost:{PORT}/")
+    print(f"Nishant AI server running at {url}")
     print(f"Mode: {mode}")
+    if "--no-browser" not in sys.argv and os.environ.get("NO_BROWSER", "").strip() != "1":
+        threading.Timer(0.4, webbrowser.open, args=(url,)).start()
     try:
         server.serve_forever()
     except KeyboardInterrupt:

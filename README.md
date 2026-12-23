@@ -62,7 +62,7 @@ Or with npm scripts:
 npm start
 ```
 
-Then open `http://localhost:8080/` in your browser.
+It will automatically open [http://localhost:8080/](http://localhost:8080/) in your browser (or click the link once the server is running).
 
 ---
 
